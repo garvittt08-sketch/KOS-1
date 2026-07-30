@@ -8,7 +8,7 @@ export function useAudio(src: string) {
   const analyserRef = useRef<AnalyserNode | null>(null);
   const contextRef = useRef<AudioContext | null>(null);
   const sourceRef = useRef<MediaElementAudioSourceNode | null>(null);
-  const dataArrayRef = useRef<Uint8Array | null>(null);
+  const dataArrayRef = useRef<Uint8Array <ArrayBuffer> | null>(null);
 
   const {
     audioVolume,
@@ -98,17 +98,17 @@ export function useAudio(src: string) {
     }
   }, []);
 
-  const getFrequencyData = useCallback((): Uint8Array | null => {
-    if (!analyserRef.current || !dataArrayRef.current) return null;
-    analyserRef.current.getByteFrequencyData(dataArrayRef.current);
-    return dataArrayRef.current;
-  }, []);
+ const getFrequencyData = useCallback((): Uint8Array<ArrayBuffer> | null => {
+  if (!analyserRef.current || !dataArrayRef.current) return null;
+  analyserRef.current.getByteFrequencyData(dataArrayRef.current);
+  return dataArrayRef.current;
+}, []);
 
-  const getWaveformData = useCallback((): Uint8Array | null => {
-    if (!analyserRef.current || !dataArrayRef.current) return null;
-    analyserRef.current.getByteTimeDomainData(dataArrayRef.current);
-    return dataArrayRef.current;
-  }, []);
+const getWaveformData = useCallback((): Uint8Array<ArrayBuffer> | null => {
+  if (!analyserRef.current || !dataArrayRef.current) return null;
+  analyserRef.current.getByteTimeDomainData(dataArrayRef.current);
+  return dataArrayRef.current;
+}, []);
 
   return {
     audioRef,
