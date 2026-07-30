@@ -55,7 +55,7 @@ export default function ShootingStars() {
     function spawnStar() {
       const inactive = starsRef.current.find((s) => !s.active);
       if (!inactive) return;
-      const s = createStar(canvas);
+      const s = createStar(canvas!);
       s.active = true;
       s.progress = 0;
       Object.assign(inactive, s);

@@ -191,10 +191,12 @@ export default function PhotoFrame() {
             className="absolute -inset-2 rounded-2xl pointer-events-none"
             style={{
               background: 'transparent',
-              boxShadow: useTransform(
+            boxShadow: useTransform(
                 [shadowX, shadowY],
-                ([sx, sy]) =>
-                  `${sx}px ${sy}px 60px rgba(0,0,0,0.7), ${sx * 0.3}px ${sy * 0.3}px 20px rgba(124,58,237,0.2)`
+                (latest: number[]) => {
+                  const [sx, sy] = latest;
+                  return `${sx}px ${sy}px 60px rgba(0,0,0,0.7), ${sx * 0.3}px ${sy * 0.3}px 20px rgba(124,58,237,0.2)`;
+                }
               ),
             }}
           />
