@@ -1,0 +1,2 @@
+# Place her-song.mp3 here (extracted from her-song.mp4)
+# Run: ffmpeg -i her-song.mp4 -q:a 0 -map a her-song.mp3
