@@ -97,7 +97,7 @@ export default function AnimatedText({
       whileInView="visible"
       viewport={{ once, margin: '-60px' }}
     >
-      {/* @ts-expect-error dynamic tag */}
+
       <Tag className="flex flex-wrap gap-x-[0.25em] gap-y-0">
         {units.map((unit, i) => (
           <span
